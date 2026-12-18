@@ -208,6 +208,15 @@ def run_gui(args):
     tk.Label(root, text="키보드: 1 살짝 · 2 보통 · 3 세게 · Space 꾹 (이 창을 클릭해 둔 상태에서)",
              bg="#DCEBFF", fg="#4A5080").grid(row=9, column=0, columnspan=3, pady=(0, 12))
 
+    # 체크박스에 키보드 포커스가 남으면 Space(꾹)가 체크박스를 토글해 버린다 (배선 반대가 켜짐).
+    # → 체크박스·슬라이더는 포커스를 받지 않고, 클릭이 끝나면 포커스를 창으로 돌려놓는다.
+    root.bind_class("Checkbutton", "<Key-space>", "")
+    for widget in root.winfo_children():
+        if isinstance(widget, (tk.Checkbutton, tk.Scale)):
+            widget.configure(takefocus=0)
+    root.bind_all("<ButtonRelease-1>", lambda e: root.after_idle(root.focus_set), add="+")
+    root.focus_set()
+
     def target_now():
         levels = [LEVELS[k] for k in state["keys"] if k in LEVELS]
         if state["mouse"] is not None:
