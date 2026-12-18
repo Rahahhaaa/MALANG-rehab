@@ -94,6 +94,23 @@ namespace Malang.Core
 
             if (keyboard.f4Key.wasPressedThisFrame)
                 Loc.Toggle();
+
+            if (keyboard.f5Key.wasPressedThisFrame)
+                OpenDashboard();
+        }
+
+        /// <summary>
+        /// 치료사 웹 대시보드(dashboard/server.py)를 브라우저로 연다. 방금 끝낸 세션이 있으면 그 세션 상세를 바로 띄운다.
+        /// 서버는 sessions 폴더를 3초마다 읽으므로 따로 업로드할 필요가 없다.
+        /// </summary>
+        public static void OpenDashboard()
+        {
+            const string url = "http://127.0.0.1:8765/";
+            SessionSummary last = SessionManager.LastSummary;
+            string id = last != null && !string.IsNullOrEmpty(last.SavedPath)
+                ? System.IO.Path.GetFileNameWithoutExtension(last.SavedPath)
+                : null;
+            Application.OpenURL(id != null ? url + "#s=" + id : url);
         }
 
         /// <summary>

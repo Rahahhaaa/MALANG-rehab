@@ -180,5 +180,5 @@
   "guard.course": "코스 길이",
   "guard.courseShort": "시연 (짧게)",
   "guard.courseFull": "전체",
-  "guard.hotkeys": "F1 디버그 · F2 단계 건너뛰기\nF3 다음 체험자 · F4 한/영"
+  "guard.hotkeys": "F1 디버그 · F2 단계 건너뛰기\nF3 다음 체험자 · F4 한/영 · F5 웹 대시보드"
 }

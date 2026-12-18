@@ -180,5 +180,5 @@
   "guard.course": "Course",
   "guard.courseShort": "Demo (short)",
   "guard.courseFull": "Full",
-  "guard.hotkeys": "F1 debug · F2 skip stage\nF3 next visitor · F4 KO/EN"
+  "guard.hotkeys": "F1 debug · F2 skip stage\nF3 next visitor · F4 KO/EN · F5 web dashboard"
 }
